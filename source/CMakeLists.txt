@@ -342,6 +342,8 @@ target_sources(EndlessSkyLib PRIVATE
 	ShopPanel.h
 	SpaceportPanel.cpp
 	SpaceportPanel.h
+	SurfacePanel.cpp
+	SurfacePanel.h
 	StartConditions.cpp
 	StartConditions.h
 	StartConditionsPanel.cpp

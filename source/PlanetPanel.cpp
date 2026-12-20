@@ -42,6 +42,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "ShipyardPanel.h"
 #include "Shop.h"
 #include "SpaceportPanel.h"
+#include "SurfacePanel.h"
 #include "image/SpriteLoadManager.h"
 #include "System.h"
 #include "TaskQueue.h"
@@ -207,6 +208,9 @@ void PlanetPanel::Draw()
 	if(flagship && flagship->CanBeFlagship())
 		info.SetCondition("has ship");
 
+	if(flagship && SurfacePanel::CanExplore(planet))
+		info.SetCondition("can explore");
+
 	if(planet.CanUseServices())
 	{
 		const Port &port = planet.GetPort();
@@ -282,6 +286,12 @@ bool PlanetPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, b
 	else if(key == 'd' && flagship && flagship->CanBeFlagship())
 	{
 		requestedLaunch = true;
+		return true;
+	}
+	else if(key == 'e' && SurfacePanel::CanExplore(planet))
+	{
+		UI::PlaySound(UI::UISound::NORMAL);
+		GetUI().Push(new SurfacePanel(player));
 		return true;
 	}
 	else if(key == 'l')
