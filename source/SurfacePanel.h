@@ -164,3 +164,4 @@ private:
 	std::string toast;
 	int toastTimer = 0;
 };
+
